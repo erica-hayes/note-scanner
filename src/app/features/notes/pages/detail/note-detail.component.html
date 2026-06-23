@@ -1,0 +1,109 @@
+@if (note) {
+  <section class="note-detail">
+
+    <!-- Title bar -->
+    <div class="note-detail__header">
+      <div class="note-detail__title-wrap">
+        <input class="note-detail__title-input" [(ngModel)]="note.title" placeholder="Untitled Note" />
+      </div>
+      <button class="btn btn-neon" type="button" (click)="save()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="currentColor" viewBox="0 0 24 24" style="margin-right:0.35rem"><path d="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm2 16H5V5h11.17L19 7.83V19zm-7-7c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3zM6 6h9v4H6z"/></svg>
+        Save
+      </button>
+    </div>
+
+    @if (saveStatus) {
+      <div class="note-detail__save-status">{{ saveStatus }}</div>
+    }
+
+    <!-- Pipeline status card – visible only while processing or on failure -->
+    @if (isProcessing || processingStage === 'failed') {
+      <div class="glass note-detail__pipeline">
+        <h2 class="note-detail__section-label">Processing Pipeline</h2>
+        <div class="pipeline-steps">
+          <div class="pipeline-step" [class.done]="isStepCompleted('uploading')" [class.active]="isStepActive('uploading')">
+            <div class="pipeline-step__dot"></div>
+            <span>Uploading</span>
+          </div>
+          <div class="pipeline-step" [class.done]="isStepCompleted('processing-image')" [class.active]="isStepActive('processing-image')">
+            <div class="pipeline-step__dot"></div>
+            <span>Processing Image</span>
+          </div>
+          <div class="pipeline-step" [class.done]="isStepCompleted('extracting-text')" [class.active]="isStepActive('extracting-text')">
+            <div class="pipeline-step__dot"></div>
+            <span>Extracting Text</span>
+          </div>
+          <div class="pipeline-step" [class.done]="isStepCompleted('understanding-structure')" [class.active]="isStepActive('understanding-structure')">
+            <div class="pipeline-step__dot"></div>
+            <span>Understanding Structure</span>
+          </div>
+          <div class="pipeline-step" [class.done]="isStepCompleted('building-note')" [class.active]="isStepActive('building-note')">
+            <div class="pipeline-step__dot"></div>
+            <span>Building Note</span>
+          </div>
+          <div class="pipeline-step" [class.done]="isStepCompleted('ready')" [class.active]="isStepActive('ready')">
+            <div class="pipeline-step__dot"></div>
+            <span>Ready</span>
+          </div>
+        </div>
+
+        @if (isProcessing) {
+          <p class="pipeline-status">Current stage: <strong>{{ processingStage }}</strong></p>
+        }
+        @if (processingError) {
+          <div class="pipeline-error-block">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24" style="flex-shrink:0"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+            <span>{{ processingError }}</span>
+            <button class="btn btn-glass btn-sm" type="button" (click)="retryProcessing()">Retry</button>
+          </div>
+        }
+      </div>
+    }
+
+    <!-- Editor area -->
+    <div class="note-detail__editor-wrap">
+      @if (noteImage?.publicUrl && !isProcessing) {
+        <button class="btn btn-glass btn-sm note-detail__scan-btn" type="button" (click)="openScanModal()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 24 24" style="margin-right:0.35rem"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+          View Original Scan
+        </button>
+      }
+      <div class="note-detail__editor">
+        <app-blocknote-editor [initialContent]="draftBlocks" (contentChanged)="onContentChanged($event)"></app-blocknote-editor>
+      </div>
+    </div>
+
+  </section>
+}
+
+<!-- Scan modal -->
+@if (showScanModal) {
+  <div class="scan-modal-backdrop" role="dialog" aria-modal="true" aria-label="Original scan" (click)="closeScanModal()">
+    <div class="scan-modal glass" (click)="$event.stopPropagation()">
+
+      <div class="scan-modal__header">
+        <h2 class="scan-modal__title">Original Scan</h2>
+        <button class="scan-modal__close" type="button" aria-label="Close" (click)="closeScanModal()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </div>
+
+      @if (noteImage?.publicUrl) {
+        <img class="scan-modal__img" [src]="noteImage?.publicUrl" alt="Scanned note image" />
+      }
+
+      <div class="scan-modal__pipeline">
+        <p class="note-detail__section-label" style="margin-bottom:0.6rem">Pipeline</p>
+        <div class="pipeline-steps">
+          <div class="pipeline-step" [class.done]="isStepCompleted('uploading')"><div class="pipeline-step__dot"></div><span>Uploading</span></div>
+          <div class="pipeline-step" [class.done]="isStepCompleted('processing-image')"><div class="pipeline-step__dot"></div><span>Processing Image</span></div>
+          <div class="pipeline-step" [class.done]="isStepCompleted('extracting-text')"><div class="pipeline-step__dot"></div><span>Extracting Text</span></div>
+          <div class="pipeline-step" [class.done]="isStepCompleted('understanding-structure')"><div class="pipeline-step__dot"></div><span>Understanding Structure</span></div>
+          <div class="pipeline-step" [class.done]="isStepCompleted('building-note')"><div class="pipeline-step__dot"></div><span>Building Note</span></div>
+          <div class="pipeline-step" [class.done]="isStepCompleted('ready')"><div class="pipeline-step__dot"></div><span>Ready</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+}

@@ -1,0 +1,158 @@
+.capture {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+// ─── Header ───────────────────────────────────────────────────────────────────
+.capture__header {
+  text-align: center;
+}
+
+.capture__title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin: 0;
+  background: var(--gradient-cta);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.capture__subtitle {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin: 0.4rem 0 0;
+}
+
+// ─── Card ─────────────────────────────────────────────────────────────────────
+.capture__card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.5rem;
+}
+
+// ─── Drop Zone ────────────────────────────────────────────────────────────────
+.capture__drop-zone {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  border: 2px dashed rgba(0, 212, 255, 0.25);
+  border-radius: 14px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.2s, background 0.2s;
+  background: rgba(0, 212, 255, 0.03);
+
+  &:hover {
+    border-color: rgba(0, 212, 255, 0.5);
+    background: rgba(0, 212, 255, 0.06);
+
+    .capture__drop-link {
+      color: var(--accent-cyan);
+    }
+  }
+
+  &.has-preview {
+    border-style: solid;
+    border-color: rgba(0, 212, 255, 0.2);
+    min-height: auto;
+  }
+}
+
+.capture__file-input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+
+.capture__drop-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 2rem;
+  text-align: center;
+  pointer-events: none;
+}
+
+.capture__drop-icon {
+  color: var(--accent-cyan);
+  opacity: 0.7;
+  margin-bottom: 0.5rem;
+}
+
+.capture__drop-label {
+  color: var(--text-primary);
+  font-weight: 500;
+  margin: 0;
+}
+
+.capture__drop-link {
+  color: var(--text-muted);
+  text-decoration: underline;
+  transition: color 0.2s;
+}
+
+.capture__drop-hint {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+.capture__preview {
+  width: 100%;
+  display: block;
+  border-radius: 12px;
+}
+
+.capture__preview-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  border-radius: 12px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: opacity 0.2s;
+
+  .capture__drop-zone:hover & {
+    opacity: 1;
+  }
+}
+
+// ─── Submit ───────────────────────────────────────────────────────────────────
+.capture__submit {
+  width: 100%;
+  padding: 0.75rem;
+  font-size: 1rem;
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}
+
+// ─── Error ────────────────────────────────────────────────────────────────────
+.capture__error {
+  padding: 0.75rem 1rem;
+  background: rgba(236, 72, 153, 0.12);
+  border: 1px solid rgba(236, 72, 153, 0.3);
+  border-radius: 10px;
+  color: #f9a8d4;
+  font-size: 0.88rem;
+}

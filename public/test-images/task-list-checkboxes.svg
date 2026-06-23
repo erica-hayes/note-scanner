@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
+  <rect width="900" height="1200" fill="#fffef9"/>
+  <text x="80" y="120" font-size="50" font-family="cursive">Today</text>
+  <text x="80" y="220" font-size="38" font-family="cursive">☐ Finish mockups</text>
+  <text x="80" y="290" font-size="38" font-family="cursive">☑ Message Josh about API</text>
+  <text x="80" y="360" font-size="38" font-family="cursive">□ Prep retro deck</text>
+  <text x="80" y="430" font-size="38" font-family="cursive">✔ Send QA summary</text>
+</svg>

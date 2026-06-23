@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
+  <rect width="900" height="1200" fill="#fdfdfd"/>
+  <text x="80" y="110" font-size="48" font-family="cursive">Sprint 14</text>
+  <text x="80" y="190" font-size="36" font-family="cursive">Ideas:</text>
+  <text x="100" y="250" font-size="34" font-family="cursive">• Add Chrome analytics</text>
+  <text x="80" y="340" font-size="36" font-family="cursive">Tasks:</text>
+  <text x="100" y="400" font-size="34" font-family="cursive">☐ Finalize API docs</text>
+  <text x="100" y="460" font-size="34" font-family="cursive">☑ Review onboarding flow</text>
+</svg>

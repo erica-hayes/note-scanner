@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
+  <rect width="900" height="1200" fill="#fff"/>
+  <text x="80" y="120" font-size="50" font-family="cursive">Project:</text>
+  <text x="100" y="210" font-size="36" font-family="cursive">• Mobile launch</text>
+  <text x="170" y="280" font-size="34" font-family="cursive">• OCR pipeline</text>
+  <text x="250" y="350" font-size="32" font-family="cursive">• Hierarchy detector</text>
+  <text x="170" y="430" font-size="34" font-family="cursive">• QA pass</text>
+</svg>

@@ -1,0 +1,132 @@
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 680px;
+}
+
+// ─── Header ───────────────────────────────────────────────────────────────────
+.settings__header {
+  margin-bottom: 0.25rem;
+}
+
+.settings__title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin: 0;
+  background: var(--gradient-cta);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.settings__subtitle {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  margin: 0.3rem 0 0;
+}
+
+// ─── Card ─────────────────────────────────────────────────────────────────────
+.settings__card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.5rem;
+}
+
+.settings__section-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin: 0 0 0.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+// ─── Field ────────────────────────────────────────────────────────────────────
+.settings__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+// ─── Toggle ───────────────────────────────────────────────────────────────────
+.settings__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--glass-border);
+}
+
+.settings__toggle-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.settings__toggle-label {
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.settings__toggle-desc {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+// ─── Custom Switch ────────────────────────────────────────────────────────────
+.settings__switch {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  cursor: pointer;
+
+  input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+
+    &:checked + .settings__switch-track {
+      background: var(--gradient-cta);
+      box-shadow: var(--glow-cyan);
+
+      &::after {
+        transform: translateX(22px);
+      }
+    }
+
+    &:focus + .settings__switch-track {
+      outline: 2px solid rgba(0, 212, 255, 0.4);
+      outline-offset: 2px;
+    }
+  }
+}
+
+.settings__switch-track {
+  display: block;
+  width: 48px;
+  height: 26px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--glass-border);
+  border-radius: 13px;
+  transition: background 0.25s, box-shadow 0.25s;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    transition: transform 0.25s;
+  }
+}

@@ -1,0 +1,7 @@
+<div class="card border-0 shadow-sm">
+  <div class="card-body">
+    <h2 class="h5 mb-3">User Profile</h2>
+    <p class="mb-1"><strong>Email:</strong> {{ authService.user()?.email || 'N/A' }}</p>
+    <p class="mb-0"><strong>User ID:</strong> {{ authService.user()?.id || 'N/A' }}</p>
+  </div>
+</div>

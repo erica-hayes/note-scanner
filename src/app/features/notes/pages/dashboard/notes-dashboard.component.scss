@@ -1,0 +1,129 @@
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+// ─── Header ───────────────────────────────────────────────────────────────────
+.dashboard__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.dashboard__title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin: 0;
+  background: var(--gradient-cta);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+}
+
+.dashboard__subtitle {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  margin: 0.2rem 0 0;
+}
+
+// ─── Search ───────────────────────────────────────────────────────────────────
+.dashboard__search {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem 0.5rem 1rem;
+  border-radius: 14px;
+}
+
+.dashboard__search-icon {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.dashboard__search-input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+
+  &::placeholder {
+    color: var(--text-muted);
+  }
+}
+
+// ─── Notes List ───────────────────────────────────────────────────────────────
+.notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.note-card {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  padding: 1rem 1.25rem;
+  transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
+
+  &:hover {
+    box-shadow: 0 4px 24px rgba(0, 212, 255, 0.1), 0 0 0 1px rgba(0, 212, 255, 0.2);
+    transform: translateX(3px);
+    border-color: rgba(0, 212, 255, 0.25);
+  }
+}
+
+.note-card__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.note-card__title {
+  font-size: 0.97rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.note-card__date {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.note-card__arrow {
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: color 0.2s;
+
+  .note-card:hover & {
+    color: var(--accent-cyan);
+  }
+}
+
+// ─── Empty State ──────────────────────────────────────────────────────────────
+.notes-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 3rem 2rem;
+  gap: 1rem;
+}
+
+.notes-empty__icon {
+  font-size: 2.5rem;
+  opacity: 0.6;
+}
+
+.notes-empty__text {
+  color: var(--text-muted);
+  margin: 0;
+  font-size: 0.92rem;
+}

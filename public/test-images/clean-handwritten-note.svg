@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
+  <rect width="900" height="1200" fill="#fefcf5"/>
+  <text x="80" y="120" font-size="54" font-family="cursive">Meeting Notes</text>
+  <text x="80" y="210" font-size="34" font-family="cursive">- Launch prep checklist</text>
+  <text x="80" y="270" font-size="34" font-family="cursive">- Final QA by Thursday</text>
+  <text x="80" y="330" font-size="34" font-family="cursive">- Share release notes</text>
+</svg>

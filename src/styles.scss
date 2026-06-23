@@ -1,0 +1,219 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import '@blocknote/core/style.css';
+@import '@blocknote/react/style.css';
+
+// ─── Design Tokens ────────────────────────────────────────────────────────────
+:root {
+  // Background — bright white to pale lavender
+  --bg-from: #ffffff;
+  --bg-mid:  #f0f4ff;
+  --bg-to:   #faf0ff;
+
+  --accent-cyan:   #0ea5e9;
+  --accent-purple: #8b5cf6;
+  --accent-pink:   #ec4899;
+  --accent-green:  #059669;
+
+  // Glass — high-opacity white frosted
+  --glass-bg:       rgba(255, 255, 255, 0.62);
+  --glass-bg-hover: rgba(255, 255, 255, 0.80);
+  --glass-border:   rgba(148, 163, 184, 0.30);
+  --glass-blur:     18px;
+
+  --text-primary:  #0f172a;
+  --text-muted:    #64748b;
+  --text-accent:   #0ea5e9;
+
+  --gradient-cta: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-purple) 100%);
+  --gradient-bg:  linear-gradient(135deg, var(--bg-from) 0%, var(--bg-mid) 50%, var(--bg-to) 100%);
+  --glow-cyan:    0 4px 20px rgba(14, 165, 233, 0.30);
+  --glow-purple:  0 4px 20px rgba(139, 92, 246, 0.30);
+}
+
+// ─── Reset & Base ─────────────────────────────────────────────────────────────
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Source Sans 3', 'Segoe UI', sans-serif;
+  background: var(--gradient-bg);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+// ─── Scrollbar ────────────────────────────────────────────────────────────────
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.04); }
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.35);
+  border-radius: 3px;
+}
+
+// ─── Glass Utility ────────────────────────────────────────────────────────────
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+}
+
+.glass-card {
+  @extend .glass;
+  padding: 1.5rem;
+  transition: background 0.2s, box-shadow 0.2s;
+
+  &:hover {
+    background: var(--glass-bg-hover);
+  }
+}
+
+// ─── Gradient Text ────────────────────────────────────────────────────────────
+.text-gradient {
+  background: var(--gradient-cta);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+// ─── Buttons ──────────────────────────────────────────────────────────────────
+.btn-neon {
+  background: var(--gradient-cta);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 0.5rem 1.25rem;
+  transition: box-shadow 0.2s, transform 0.15s;
+
+  &:hover, &:focus {
+    box-shadow: var(--glow-cyan);
+    transform: translateY(-1px);
+    color: #fff;
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.btn-glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  font-weight: 500;
+  border-radius: 10px;
+  padding: 0.5rem 1.25rem;
+  transition: background 0.2s, box-shadow 0.2s;
+
+  &:hover, &:focus {
+    background: var(--glass-bg-hover);
+    box-shadow: var(--glow-purple);
+    color: var(--text-primary);
+    border-color: rgba(168, 85, 247, 0.4);
+  }
+}
+
+// ─── Inputs ───────────────────────────────────────────────────────────────────
+.input-glass {
+  background: rgba(255, 255, 255, 0.75) !important;
+  border: 1px solid var(--glass-border) !important;
+  color: var(--text-primary) !important;
+  border-radius: 10px !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: border-color 0.2s, box-shadow 0.2s;
+
+  &::placeholder {
+    color: var(--text-muted) !important;
+  }
+
+  &:focus {
+    background: #fff !important;
+    border-color: rgba(14, 165, 233, 0.55) !important;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.12) !important;
+    color: var(--text-primary) !important;
+    outline: none;
+  }
+}
+
+// ─── Badges ───────────────────────────────────────────────────────────────────
+.badge-glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-muted);
+  font-weight: 500;
+  border-radius: 20px;
+  padding: 0.35em 0.75em;
+  backdrop-filter: blur(10px);
+}
+
+.badge-glass-done {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: rgba(16, 185, 129, 0.4);
+  color: var(--accent-green);
+}
+
+// ─── Overrides: Bootstrap ─────────────────────────────────────────────────────
+.form-control, .form-select {
+  @extend .input-glass;
+}
+
+.form-check-input {
+  background-color: rgba(255, 255, 255, 0.8);
+  border-color: var(--glass-border);
+
+  &:checked {
+    background-color: var(--accent-cyan);
+    border-color: var(--accent-cyan);
+  }
+
+  &:focus {
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
+  }
+}
+
+.form-label {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+// ─── Ambient orbs (background decoration) ────────────────────────────────────
+.orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.25;
+}
+
+.orb {
+  opacity: 0.35;
+}
+
+.orb-cyan {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.45) 0%, transparent 70%);
+  top: -150px;
+  right: -100px;
+}
+
+.orb-purple {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.4) 0%, transparent 70%);
+  bottom: -200px;
+  left: -150px;
+}
+

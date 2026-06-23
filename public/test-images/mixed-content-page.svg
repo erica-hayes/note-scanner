@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
+  <rect width="900" height="1200" fill="#fcfaf5"/>
+  <text x="70" y="110" font-size="48" font-family="cursive">Idea: Weekly metrics wall</text>
+  <text x="70" y="190" font-size="34" font-family="cursive">Need dashboard for product + growth</text>
+  <text x="70" y="280" font-size="36" font-family="cursive">Tasks</text>
+  <text x="90" y="350" font-size="34" font-family="cursive">☐ pull pipeline data</text>
+  <text x="90" y="410" font-size="34" font-family="cursive">☐ draft chart styles</text>
+  <text x="90" y="470" font-size="34" font-family="cursive">☑ align with design</text>
+  <text x="70" y="560" font-size="34" font-family="cursive">Project: Q3 Insights</text>
+</svg>

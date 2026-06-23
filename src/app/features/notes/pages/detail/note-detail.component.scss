@@ -1,0 +1,234 @@
+.note-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+// ─── Header ───────────────────────────────────────────────────────────────────
+.note-detail__header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.note-detail__title-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.note-detail__title-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  color: var(--text-primary);
+  font-size: 1.3rem;
+  font-weight: 700;
+  padding: 0.6rem 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+
+  &::placeholder {
+    color: var(--text-muted);
+  }
+
+  &:focus {
+    border-color: rgba(0, 212, 255, 0.5);
+    box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+  }
+}
+
+.note-detail__save-status {
+  padding: 0.6rem 1rem;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 10px;
+  color: #6ee7b7;
+  font-size: 0.88rem;
+}
+
+// ─── Pipeline ─────────────────────────────────────────────────────────────────
+.note-detail__pipeline {
+  padding: 1.25rem 1.5rem;
+}
+
+.note-detail__section-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin: 0 0 1rem;
+}
+
+.pipeline-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pipeline-step {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(148, 163, 184, 0.08);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 0.3em 0.85em;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+
+  &.done {
+    background: rgba(5, 150, 105, 0.10);
+    border-color: rgba(5, 150, 105, 0.35);
+    color: var(--accent-green);
+
+    .pipeline-step__dot {
+      background: var(--accent-green);
+      box-shadow: 0 0 6px rgba(5, 150, 105, 0.5);
+    }
+  }
+
+  &.active {
+    background: rgba(14, 165, 233, 0.10);
+    border-color: rgba(14, 165, 233, 0.4);
+    color: var(--accent-cyan);
+
+    .pipeline-step__dot {
+      background: var(--accent-cyan);
+      box-shadow: 0 0 8px rgba(14, 165, 233, 0.6);
+      animation: pulse-dot 1s ease-in-out infinite;
+    }
+  }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%       { transform: scale(1.4); opacity: 0.7; }
+}
+
+.pipeline-step__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  flex-shrink: 0;
+}
+
+.pipeline-status {
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+
+  strong {
+    color: var(--accent-cyan);
+  }
+}
+
+.pipeline-error-block {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.75rem 0 0;
+  padding: 0.7rem 1rem;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  border-radius: 10px;
+  color: #dc2626;
+  font-size: 0.85rem;
+
+  span {
+    flex: 1;
+  }
+}
+
+// ─── Content ──────────────────────────────────────────────────────────────────
+.note-detail__editor-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.note-detail__scan-btn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+}
+
+.note-detail__editor {
+  // BlockNote editor container
+  min-height: 400px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+// ─── Scan modal ───────────────────────────────────────────────────────────────
+.scan-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1.5rem;
+}
+
+.scan-modal {
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 18px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.scan-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.scan-modal__title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.scan-modal__close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  flex-shrink: 0;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--text-primary);
+  }
+}
+
+.scan-modal__img {
+  width: 100%;
+  border-radius: 10px;
+  display: block;
+}
+
+.scan-modal__pipeline {
+  // spacing handled by gap on parent
+}

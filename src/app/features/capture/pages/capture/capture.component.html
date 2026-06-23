@@ -1,0 +1,42 @@
+<section class="capture">
+  <div class="capture__header">
+    <h1 class="capture__title">Capture Note</h1>
+    <p class="capture__subtitle">Take a photo or upload an image to extract and organise your notes.</p>
+  </div>
+
+  <div class="capture__card glass">
+
+    <!-- Upload zone -->
+    <label class="capture__drop-zone" [class.has-preview]="!!previewUrl">
+      @if (!previewUrl) {
+        <div class="capture__drop-content">
+          <div class="capture__drop-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
+          </div>
+          <p class="capture__drop-label">Drag & drop or <span class="capture__drop-link">browse</span></p>
+          <p class="capture__drop-hint">PNG, JPG, HEIC — up to 20 MB</p>
+        </div>
+      } @else {
+        <img class="capture__preview" [src]="previewUrl" alt="Image preview" />
+        <div class="capture__preview-overlay">
+          <span>Change image</span>
+        </div>
+      }
+      <input class="capture__file-input" type="file" accept="image/*" capture="environment" (change)="onFileChange($event)" />
+    </label>
+
+    <button
+      class="btn btn-neon capture__submit"
+      type="button"
+      [disabled]="!previewUrl"
+      (click)="saveImage()">
+      <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="currentColor" viewBox="0 0 24 24" style="margin-right:0.4rem"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+      Save &amp; Process Note
+    </button>
+
+    @if (saveError) {
+      <div class="capture__error">{{ saveError }}</div>
+    }
+
+  </div>
+</section>

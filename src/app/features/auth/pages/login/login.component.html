@@ -1,0 +1,56 @@
+<div class="login-page">
+  <!-- Background orbs -->
+  <div class="orb orb-cyan" style="width:600px;height:600px;top:-200px;right:-100px;opacity:0.3"></div>
+  <div class="orb orb-purple" style="width:700px;height:700px;bottom:-300px;left:-200px;opacity:0.25"></div>
+
+  <div class="login-card glass">
+    <!-- Logo / Brand -->
+    <div class="login-brand">
+      <div class="login-brand__icon">⬡</div>
+      <h1 class="login-brand__name text-gradient">NoteScanner</h1>
+    </div>
+
+    <p class="login-subtitle">Capture, scan and organise your knowledge base.</p>
+
+    <!-- Mode toggle -->
+    <div class="login-mode-toggle">
+      <button
+        class="login-mode-toggle__btn"
+        [class.active]="mode === 'signin'"
+        type="button"
+        (click)="setMode('signin')">
+        Sign In
+      </button>
+      <button
+        class="login-mode-toggle__btn"
+        [class.active]="mode === 'signup'"
+        type="button"
+        (click)="setMode('signup')">
+        Create Account
+      </button>
+    </div>
+
+    <!-- Form -->
+    <form [formGroup]="form" (ngSubmit)="submit()" class="login-form">
+      <div class="login-form__field">
+        <label class="form-label">Email</label>
+        <input class="form-control input-glass" placeholder="you@example.com" type="email" formControlName="email" autocomplete="email" />
+      </div>
+      <div class="login-form__field">
+        <label class="form-label">Password</label>
+        <input class="form-control input-glass" placeholder="••••••••" type="password" formControlName="password" autocomplete="current-password" />
+      </div>
+      <button class="btn btn-neon w-100 login-submit" type="submit">
+        {{ mode === 'signin' ? 'Sign In' : 'Create Account' }}
+      </button>
+    </form>
+
+    @if (errorMessage) {
+      <div class="login-message login-message--error">{{ errorMessage }}</div>
+    }
+
+    @if (infoMessage) {
+      <div class="login-message login-message--info">{{ infoMessage }}</div>
+    }
+  </div>
+</div>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
+  <rect width="900" height="1200" fill="#fbfbfb"/>
+  <text x="70" y="110" font-size="50" font-family="cursive" transform="rotate(-2 70 110)">brainstorm</text>
+  <text x="82" y="220" font-size="34" font-family="cursive" transform="rotate(1 82 220)">finsh mockups</text>
+  <text x="90" y="285" font-size="34" font-family="cursive" transform="rotate(-1 90 285)">msg josh abt api</text>
+  <text x="78" y="355" font-size="34" font-family="cursive" transform="rotate(2 78 355)">prep analytics idea</text>
+</svg>

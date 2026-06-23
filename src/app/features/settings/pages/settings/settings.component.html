@@ -1,0 +1,42 @@
+<section class="settings">
+  <div class="settings__header">
+    <h1 class="settings__title">Settings</h1>
+    <p class="settings__subtitle">Configure your NoteScanner preferences</p>
+  </div>
+
+  <div class="glass settings__card">
+    <h2 class="settings__section-label">OCR &amp; AI</h2>
+
+    <div class="settings__field">
+      <label class="form-label">OCR Provider</label>
+      <select class="form-select" [(ngModel)]="ocrProvider">
+        <option value="PaddleOCR">PaddleOCR (Stub)</option>
+        <option value="Custom">Custom Provider (Future)</option>
+      </select>
+    </div>
+
+    <div class="settings__toggle">
+      <div class="settings__toggle-info">
+        <span class="settings__toggle-label">AI Processing Pipeline</span>
+        <span class="settings__toggle-desc">Enable automatic structure analysis and text correction</span>
+      </div>
+      <label class="settings__switch">
+        <input type="checkbox" [(ngModel)]="aiProcessingEnabled" />
+        <span class="settings__switch-track"></span>
+      </label>
+    </div>
+  </div>
+
+  <div class="glass settings__card">
+    <h2 class="settings__section-label">Export</h2>
+
+    <div class="settings__field">
+      <label class="form-label">Export Format</label>
+      <select class="form-select" [(ngModel)]="exportFormat">
+        <option value="markdown">Markdown</option>
+        <option value="json">Structured JSON</option>
+        <option value="pdf">PDF (Future)</option>
+      </select>
+    </div>
+  </div>
+</section>
