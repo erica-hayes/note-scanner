@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { NoteCategory, StructuredNode, TaskItem, TextBlock } from '../../shared/models/note.models';
+import { parseCheckboxLine } from './checkbox-text.util';
 
 @Injectable({ providedIn: 'root' })
 export class HierarchyDetectorService {
@@ -7,7 +8,7 @@ export class HierarchyDetectorService {
   private readonly headingPattern = /^(?:idea|project|meeting|notes?|todo)\s*:/i;
 
   public detectHierarchy(textBlocks: TextBlock[], taskItems: TaskItem[]): StructuredNode[] {
-    const taskByLine = this.createTaskLineLookup(taskItems);
+    const taskByLine = this.createTaskLineLookup(textBlocks, taskItems);
     const normalized = [...textBlocks].sort((a, b) => {
       if (a.lineNumber !== b.lineNumber) {
         return a.lineNumber - b.lineNumber;
@@ -21,9 +22,10 @@ export class HierarchyDetectorService {
 
     for (const block of normalized) {
       const task = taskByLine.get(block.lineNumber);
+      const parsedCheckbox = task ? null : parseCheckboxLine(block.text);
       const level = indentLevels.get(block.id) ?? 0;
-      const kind = task ? 'task' : this.resolveKind(block.text);
-      const text = task ? task.text : this.stripListMarker(block.text);
+      const kind = task || parsedCheckbox ? 'task' : this.resolveKind(block.text);
+      const text = task?.text ?? parsedCheckbox?.text ?? this.stripListMarker(block.text);
       const node: StructuredNode = {
         id: `node-${block.id}`,
         kind,
@@ -32,7 +34,7 @@ export class HierarchyDetectorService {
         lineNumber: block.lineNumber,
         confidence: task ? Math.min(block.confidence, task.confidence) : block.confidence,
         category: this.classify(text, kind),
-        completed: task?.completed,
+        completed: task?.completed ?? parsedCheckbox?.completed,
         coordinates: block.coordinates,
         children: []
       };
@@ -95,12 +97,30 @@ export class HierarchyDetectorService {
     return Math.max(16, Math.min(44, average));
   }
 
-  private createTaskLineLookup(tasks: TaskItem[]): Map<number, TaskItem> {
+  private createTaskLineLookup(textBlocks: TextBlock[], tasks: TaskItem[]): Map<number, TaskItem> {
+    const byText = new Map(tasks.map((task) => [task.text.trim().toLowerCase(), task]));
     const map = new Map<number, TaskItem>();
 
-    for (const task of tasks) {
-      const line = Math.max(1, Math.round((task.coordinates?.y ?? 0) / 12));
-      map.set(line, task);
+    for (const block of textBlocks) {
+      const parsed = parseCheckboxLine(block.text);
+      const lookupText = (parsed?.text ?? this.stripListMarker(block.text)).trim().toLowerCase();
+      const matchedTask = byText.get(lookupText);
+
+      if (matchedTask) {
+        map.set(block.lineNumber, matchedTask);
+        continue;
+      }
+
+      if (parsed) {
+        map.set(block.lineNumber, {
+          id: `task-${block.id}`,
+          text: parsed.text,
+          completed: parsed.completed,
+          confidence: block.confidence,
+          coordinates: block.coordinates,
+          sourceSymbol: parsed.symbol
+        });
+      }
     }
 
     return map;

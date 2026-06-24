@@ -21,14 +21,14 @@ describe('HierarchyDetectorService', () => {
         id: 'b1',
         text: '• Build OCR pipeline',
         confidence: 0.9,
-        coordinates: { x: 14, y: 36, width: 240, height: 18 },
+        coordinates: { x: 32, y: 36, width: 240, height: 18 },
         lineNumber: 2
       },
       {
         id: 'b2',
         text: '• Detect nested bullets',
         confidence: 0.88,
-        coordinates: { x: 38, y: 58, width: 240, height: 18 },
+        coordinates: { x: 56, y: 58, width: 240, height: 18 },
         lineNumber: 3
       }
     ];
@@ -39,7 +39,7 @@ describe('HierarchyDetectorService', () => {
         text: 'Build OCR pipeline',
         completed: false,
         confidence: 0.9,
-        coordinates: { x: 14, y: 36, width: 240, height: 18 }
+        coordinates: { x: 32, y: 36, width: 240, height: 18 }
       }
     ];
 
@@ -50,5 +50,24 @@ describe('HierarchyDetectorService', () => {
     expect(nodes[0]?.children.length).toBeGreaterThan(0);
     expect(nodes[0]?.children[0]?.kind).toBe('task');
     expect(nodes[0]?.children[0]?.children[0]?.kind).toBe('bullet');
+  });
+
+  it('detects handwritten square checkbox symbols as tasks', () => {
+    const blocks: TextBlock[] = [
+      {
+        id: 't1',
+        text: '□ Overview tab design',
+        confidence: 0.9,
+        coordinates: { x: 14, y: 36, width: 240, height: 18 },
+        lineNumber: 1
+      }
+    ];
+
+    const nodes = service.detectHierarchy(blocks, []);
+
+    expect(nodes.length).toBe(1);
+    expect(nodes[0]?.kind).toBe('task');
+    expect(nodes[0]?.text).toBe('Overview tab design');
+    expect(nodes[0]?.completed).toBeFalse();
   });
 });

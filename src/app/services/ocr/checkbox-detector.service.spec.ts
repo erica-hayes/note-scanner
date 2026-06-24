@@ -23,15 +23,24 @@ describe('CheckboxDetectorService', () => {
         confidence: 0.91,
         coordinates: { x: 24, y: 44, width: 260, height: 18 },
         lineNumber: 2
+      },
+      {
+        id: '3',
+        text: '□ Overview tab design',
+        confidence: 0.9,
+        coordinates: { x: 24, y: 68, width: 260, height: 18 },
+        lineNumber: 3
       }
     ];
 
     const tasks = service.detect(blocks, []);
 
-    expect(tasks.length).toBe(2);
+    expect(tasks.length).toBe(3);
     expect(tasks[0]?.completed).toBeFalse();
     expect(tasks[0]?.text).toBe('Finish mockups');
     expect(tasks[1]?.completed).toBeTrue();
     expect(tasks[1]?.text).toBe('Message Josh about API');
+    expect(tasks[2]?.completed).toBeFalse();
+    expect(tasks[2]?.text).toBe('Overview tab design');
   });
 });

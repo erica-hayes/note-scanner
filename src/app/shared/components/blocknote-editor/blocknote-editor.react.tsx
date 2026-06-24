@@ -2,24 +2,28 @@ import * as React from 'react';
 import { useEffect, useRef } from 'react';
 import { PartialBlock } from '@blocknote/core';
 import {
-  BasicTextStyleButton,
-  BlockNoteViewEditor,
-  BlockNoteViewRaw,
+  useCreateBlockNote,
+  FormattingToolbar,
   BlockTypeSelect,
+  BasicTextStyleButton,
+  TextAlignButton,
+  NestBlockButton,
+  UnnestBlockButton,
   ColorStyleButton,
   CreateLinkButton,
-  NestBlockButton,
-  TextAlignButton,
-  UnnestBlockButton,
-  useCreateBlockNote,
+  SideMenuController,
+  FilePanelController,
+  TableHandlesController,
 } from '@blocknote/react';
+import { BlockNoteView } from '@blocknote/mantine';
 
 export interface BlockNoteReactProps {
   initialContent: PartialBlock[];
+  linedPaper: boolean;
   onChange: (blocks: unknown[]) => void;
 }
 
-export function BlockNoteReactEditor({ initialContent, onChange }: BlockNoteReactProps) {
+export function BlockNoteReactEditor({ initialContent, linedPaper, onChange }: BlockNoteReactProps) {
   const editor = useCreateBlockNote({
     initialContent: initialContent.length
       ? initialContent
@@ -36,39 +40,40 @@ export function BlockNoteReactEditor({ initialContent, onChange }: BlockNoteReac
     });
   }, [editor]);
 
-  // BlockNoteViewRaw with renderEditor={false} sets up all the context providers
-  // (slash menu, selection state, etc.) without rendering the contentEditable
-  // itself. We then place the static toolbar and BlockNoteViewEditor manually
-  // so the toolbar buttons live inside the context and layout is ours to control.
   return (
-    <BlockNoteViewRaw
+    <BlockNoteView
       editor={editor}
+      theme="light"
       formattingToolbar={false}
-      renderEditor={false}
-      theme="dark"
+      data-lined-paper={linedPaper ? 'true' : undefined}
     >
-      <div className="bn-with-static-toolbar">
-        <div className="bn-static-toolbar">
-          <BlockTypeSelect />
-          <div className="bn-toolbar-separator" />
-          <BasicTextStyleButton basicTextStyle="bold" />
-          <BasicTextStyleButton basicTextStyle="italic" />
-          <BasicTextStyleButton basicTextStyle="underline" />
-          <BasicTextStyleButton basicTextStyle="strike" />
-          <BasicTextStyleButton basicTextStyle="code" />
-          <div className="bn-toolbar-separator" />
-          <TextAlignButton textAlignment="left" />
-          <TextAlignButton textAlignment="center" />
-          <TextAlignButton textAlignment="right" />
-          <div className="bn-toolbar-separator" />
-          <NestBlockButton />
-          <UnnestBlockButton />
-          <div className="bn-toolbar-separator" />
-          <ColorStyleButton />
-          <CreateLinkButton />
-        </div>
-        <BlockNoteViewEditor />
+      {/* Always-visible formatting toolbar pinned to top */}
+      <div className="bn-static-toolbar-wrap">
+        <FormattingToolbar>
+          <BlockTypeSelect key="block-type" />
+          <BasicTextStyleButton basicTextStyle="bold" key="bold" />
+          <BasicTextStyleButton basicTextStyle="italic" key="italic" />
+          <BasicTextStyleButton basicTextStyle="underline" key="underline" />
+          <BasicTextStyleButton basicTextStyle="strike" key="strike" />
+          <BasicTextStyleButton basicTextStyle="code" key="code" />
+          <TextAlignButton textAlignment="left" key="align-left" />
+          <TextAlignButton textAlignment="center" key="align-center" />
+          <TextAlignButton textAlignment="right" key="align-right" />
+          <NestBlockButton key="nest" />
+          <UnnestBlockButton key="unnest" />
+          <ColorStyleButton key="colors" />
+          <CreateLinkButton key="link" />
+        </FormattingToolbar>
       </div>
-    </BlockNoteViewRaw>
+
+      {/* Block drag handles + add-block button on the left margin */}
+      <SideMenuController />
+
+      {/* File/image upload panel (opened by / menu image block) */}
+      <FilePanelController />
+
+      {/* Table column/row resize handles */}
+      <TableHandlesController />
+    </BlockNoteView>
   );
 }

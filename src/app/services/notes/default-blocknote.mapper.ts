@@ -1,12 +1,13 @@
 import { Injectable } from '@angular/core';
 import { PartialBlock } from '@blocknote/core';
 import { OCRResult, StructuredNode, StructuredNote } from '../../shared/models/note.models';
+import { parseCheckboxLine } from '../ocr/checkbox-text.util';
 import { BlockNoteMapper } from './blocknote-mapper.interface';
 
 @Injectable()
 export class DefaultBlockNoteMapper implements BlockNoteMapper {
   public fromOCRResult(input: OCRResult, titleHint?: string): StructuredNote {
-    const nodes = input.hierarchy ?? this.mapBlocksToNodes(input);
+    const nodes = this.normalizeCheckboxNodes(input.hierarchy ?? this.mapBlocksToNodes(input));
     const sections = this.groupSections(nodes);
 
     return {
@@ -29,9 +30,10 @@ export class DefaultBlockNoteMapper implements BlockNoteMapper {
 
   public toBlockNoteBlocks(input: StructuredNote): PartialBlock[] {
     const blocks: PartialBlock[] = [];
+    const nodes = this.normalizeCheckboxNodes(input.nodes);
 
-    if (input.nodes.length) {
-      blocks.push(...this.nodesToBlocks(input.nodes));
+    if (nodes.length) {
+      blocks.push(...this.nodesToBlocks(nodes));
     } else {
       input.sections.forEach((section) => {
         if (section.heading) {
@@ -39,11 +41,12 @@ export class DefaultBlockNoteMapper implements BlockNoteMapper {
         }
 
         section.items.forEach((item) => {
-          if (item.checked !== undefined) {
+          const parsed = parseCheckboxLine(item.text);
+          if (parsed || item.checked !== undefined) {
             blocks.push({
               type: 'checkListItem',
-              props: { checked: item.checked },
-              content: item.text
+              props: { checked: parsed?.completed ?? Boolean(item.checked) },
+              content: parsed?.text ?? item.text
             });
             return;
           }
@@ -56,7 +59,32 @@ export class DefaultBlockNoteMapper implements BlockNoteMapper {
       });
     }
 
-    return blocks.length ? blocks : [{ type: 'paragraph', content: '' }];
+    return this.normalizeBlockNoteBlocks(blocks.length ? blocks : [{ type: 'paragraph', content: '' }]);
+  }
+
+  public normalizeBlockNoteBlocks(blocks: PartialBlock[]): PartialBlock[] {
+    return blocks.map((block) => {
+      const children = block.children?.length
+        ? this.normalizeBlockNoteBlocks(block.children)
+        : block.children;
+
+      if (block.type !== 'paragraph') {
+        return children === block.children ? block : { ...block, children };
+      }
+
+      const plainText = this.blockContentToPlainText(block.content);
+      const parsed = parseCheckboxLine(plainText);
+      if (!parsed) {
+        return children === block.children ? block : { ...block, children };
+      }
+
+      return {
+        type: 'checkListItem',
+        props: { checked: parsed.completed },
+        content: parsed.text,
+        children
+      };
+    });
   }
 
   public fromBlockNoteBlocks(blocks: unknown[]): StructuredNote {
@@ -96,24 +124,72 @@ export class DefaultBlockNoteMapper implements BlockNoteMapper {
   }
 
   private mapBlocksToNodes(input: OCRResult): StructuredNode[] {
-    const taskLookup = new Map((input.checkboxes ?? []).map((task) => [task.text.toLowerCase(), task]));
+    const taskLookup = new Map(
+      (input.checkboxes ?? []).map((task) => [task.text.trim().toLowerCase(), task])
+    );
 
     return (input.textBlocks ?? []).map((block, index) => {
-      const task = taskLookup.get(block.text.toLowerCase());
+      const parsed = parseCheckboxLine(block.text);
+      const lookupText = (parsed?.text ?? block.text).trim().toLowerCase();
+      const task = taskLookup.get(lookupText);
 
       return {
         id: `fallback-${block.id}`,
-        kind: task ? 'task' : 'paragraph',
-        text: task?.text ?? block.text,
+        kind: task || parsed ? 'task' : 'paragraph',
+        text: task?.text ?? parsed?.text ?? block.text,
         level: 0,
         lineNumber: block.lineNumber || index + 1,
         confidence: block.confidence,
         category: input.classification ?? 'general',
-        completed: task?.completed,
+        completed: task?.completed ?? parsed?.completed,
         coordinates: block.coordinates,
         children: []
       };
     });
+  }
+
+  private normalizeCheckboxNodes(nodes: StructuredNode[]): StructuredNode[] {
+    return nodes.map((node) => {
+      const parsed = node.kind === 'paragraph' ? parseCheckboxLine(node.text) : null;
+      const children = this.normalizeCheckboxNodes(node.children);
+
+      if (!parsed) {
+        return children === node.children ? node : { ...node, children };
+      }
+
+      return {
+        ...node,
+        kind: 'task',
+        text: parsed.text,
+        completed: parsed.completed,
+        category: 'task',
+        children
+      };
+    });
+  }
+
+  private blockContentToPlainText(content: PartialBlock['content']): string {
+    if (typeof content === 'string') {
+      return content;
+    }
+
+    if (!Array.isArray(content)) {
+      return '';
+    }
+
+    return content
+      .map((item) => {
+        if (typeof item === 'string') {
+          return item;
+        }
+
+        if (item && typeof item === 'object' && 'text' in item) {
+          return String(item.text);
+        }
+
+        return '';
+      })
+      .join('');
   }
 
   private groupSections(nodes: StructuredNode[]): StructuredNote['sections'] {
@@ -212,11 +288,21 @@ export class DefaultBlockNoteMapper implements BlockNoteMapper {
           type: 'bulletListItem',
           content: node.text
         };
-      default:
+      default: {
+        const parsed = parseCheckboxLine(node.text);
+        if (parsed) {
+          return {
+            type: 'checkListItem',
+            props: { checked: parsed.completed },
+            content: parsed.text
+          };
+        }
+
         return {
           type: 'paragraph',
           content: node.text
         };
+      }
     }
   }
 }

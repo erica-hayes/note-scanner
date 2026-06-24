@@ -229,6 +229,17 @@ function parseMarkdown(markdown: string): { text: string; blocks: ParsedBlock[];
       continue;
     }
 
+    const symbolCheckboxMatch = trimmed.match(/^(?:□|☐|☑|✓|✔|▢|▫|◻)\s+(.+)$/);
+    if (symbolCheckboxMatch) {
+      const symbol = trimmed.match(/^(?:□|☐|☑|✓|✔|▢|▫|◻)/)?.[0] ?? '□';
+      const completed = /^(?:☑|✓|✔)/.test(symbol);
+      const text = symbolCheckboxMatch[1].trim();
+      plainLines.push(text);
+      blocks.push({ id: `block-${lineNumber}`, text, kind: 'task', level: indentLevel, lineNumber, confidence: 0.9, completed });
+      checkboxes.push({ id: `checkbox-${lineNumber}`, text, completed, confidence: 0.9 });
+      continue;
+    }
+
     const bulletMatch = trimmed.match(/^[-*•]\s+(.+)$/);
     if (bulletMatch) {
       const text = bulletMatch[1].trim();

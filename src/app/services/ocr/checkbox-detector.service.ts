@@ -1,10 +1,9 @@
 import { Injectable } from '@angular/core';
 import { TaskItem, TextBlock } from '../../shared/models/note.models';
+import { parseCheckboxLine } from './checkbox-text.util';
 
 @Injectable({ providedIn: 'root' })
 export class CheckboxDetectorService {
-  private readonly checkboxPattern = /^(?:\s*)(?:\[\s\]|\[x\]|\(\s\)|\(x\)|□|☐|☑|✓|✔|▢|▫|◻)\s*/i;
-  private readonly checkedPattern = /^(?:\s*)(?:\[x\]|\(x\)|☑|✓|✔)\s*/i;
 
   public detect(textBlocks: TextBlock[], providerTasks: TaskItem[]): TaskItem[] {
     const byText = this.detectFromTextBlocks(textBlocks);
@@ -35,29 +34,29 @@ export class CheckboxDetectorService {
   }
 
   private detectFromTextBlocks(textBlocks: TextBlock[]): TaskItem[] {
-    return textBlocks
-      .filter((block) => this.checkboxPattern.test(block.text))
-      .map((block) => {
-        const completed = this.checkedPattern.test(block.text);
+    const tasks: TaskItem[] = [];
 
-        return {
-          id: `task-${block.id}`,
-          text: block.text.replace(this.checkboxPattern, '').trim(),
-          completed,
-          confidence: Math.min(1, block.confidence * 0.95),
-          coordinates: block.coordinates,
-          sourceSymbol: this.extractSymbol(block.text)
-        };
-      })
-      .filter((task) => task.text.length > 0);
+    for (const block of textBlocks) {
+      const parsed = parseCheckboxLine(block.text);
+      if (!parsed) {
+        continue;
+      }
+
+      tasks.push({
+        id: `task-${block.id}`,
+        text: parsed.text,
+        completed: parsed.completed,
+        confidence: Math.min(1, block.confidence * 0.95),
+        coordinates: block.coordinates,
+        sourceSymbol: parsed.symbol
+      });
+    }
+
+    return tasks;
   }
 
   private mergeKey(text: string, y?: number): string {
     return `${text.trim().toLowerCase()}::${Math.round(y ?? 0)}`;
   }
 
-  private extractSymbol(text: string): string {
-    const match = text.match(this.checkboxPattern);
-    return match?.[0]?.trim() ?? '□';
-  }
 }
